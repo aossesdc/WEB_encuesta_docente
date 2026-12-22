@@ -274,17 +274,43 @@
     let cursoSeleccionado = null;
     let rutActualAlumno = '';
 
-    async function llamarAPI(datos) {
-      const resp = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify(datos)
+    function llamarAPI(datos) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const params = new URLSearchParams();
+        params.append('accion', datos.accion);
+        params.append('callback', cbName);
+
+        if (datos.rut !== undefined) params.append('rut', datos.rut);
+        if (datos.nps !== undefined) params.append('nps', datos.nps);
+        if (datos.payload !== undefined) params.append('payload', JSON.stringify(datos.payload));
+
+        const script = document.createElement('script');
+        script.src = API_URL + '?' + params.toString();
+
+        const timeout = setTimeout(() => {
+          limpiar();
+          reject(new Error('Tiempo de espera agotado al conectar con Google.'));
+        }, 20000);
+
+        function limpiar() {
+          clearTimeout(timeout);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function(respuesta) {
+          limpiar();
+          resolve(respuesta);
+        };
+
+        script.onerror = function() {
+          limpiar();
+          reject(new Error('No se pudo conectar con la aplicación de Google Apps Script.'));
+        };
+
+        document.head.appendChild(script);
       });
-      const texto = await resp.text();
-      return JSON.parse(texto);
     }
 
     const escala = [
