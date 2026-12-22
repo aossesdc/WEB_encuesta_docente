@@ -173,7 +173,7 @@
       </div>
       <div class="header-texto">
         <h1>ENCUESTA DE EVALUACIÓN DOCENTE</h1>
-        <p>Ingresa con tu RUT, evalúa a cada uno de tus docentes en una escala de 1 a 5 y finaliza con la pregunta de satisfacción general.</p>
+        <p>Ingresa con tu RUT, evalúa a cada uno de tus docentes en una escala de 5 a 1 y finaliza con la pregunta de satisfacción general.</p>
       </div>
     </div>
 
@@ -314,11 +314,11 @@
     }
 
     const escala = [
-      { v: 1, t: 'Totalmente en desacuerdo (1)' },
-      { v: 2, t: 'En desacuerdo (2)' },
-      { v: 3, t: 'Ni de acuerdo ni en desacuerdo (3)' },
+      { v: 5, t: 'Totalmente de acuerdo (5)' },
       { v: 4, t: 'De acuerdo (4)' },
-      { v: 5, t: 'Totalmente de acuerdo (5)' }
+      { v: 3, t: 'Ni de acuerdo ni en desacuerdo (3)' },
+      { v: 2, t: 'En desacuerdo (2)' },
+      { v: 1, t: 'Totalmente en desacuerdo (1)' }
     ];
 
     document.querySelectorAll('.opciones').forEach(div => {
